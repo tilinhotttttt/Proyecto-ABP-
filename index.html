@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto ABP</title>
+<style>
+  body {
+    background-color: #e0e0db;
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #2e8b57;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 28px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    color: #010202;
+    font-size: 40px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  p {
+    text-align: center;
+    font-size: 20px;
+    color: #333;
+  }
+
+  .card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+  }
+
+  .card {
+    background-color: rgb(10, 228, 210);
+    border-radius: 15px;
+    width: 300px;
+    padding: 25px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.3s;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+    background-color: #d7f8e3;
+  }
+
+  .subject-content {
+    display: none;
+    padding: 20px;
+    width: 90%;
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    animation: fadeIn 0.4s ease-in-out;
+  }
+
+  .subject-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .student-list {
+    flex: 1;
+    min-width: 250px;
+    background-color: #e8f5ec;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .student-list div {
+    background-color: white;
+    border-radius: 10px;
+    margin: 10px 0;
+    padding: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, transform 0.3s;
+  }
+
+  .student-list div:hover {
+    background-color: #b7e7c2;
+    transform: scale(1.05);
+  }
+
+  .student-work {
+    flex: 2;
+    min-width: 300px;
+    text-align: center;
+  }
+
+  .student-work iframe, .student-work img, .student-work video {
+    max-width: 90%;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  .back-btn {
+    display: block;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 20px auto 0;
+  }
+
+  .back-btn:hover {
+    background-color: #256b45;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.95);}
+    to {opacity: 1; transform: scale(1);}
+  }
+</style>
+</head>
+<body>
+
+<header>Proyecto ABP</header>
+<h1>Salud sexual, nutrición y autocuidado corporal</h1>
+
+<div class="card-container" id="main-menu">
+  <div class="card" onclick="mostrarMateria('fisica')">Física</div>
+  <div class="card" onclick="mostrarMateria('quimica')">Química</div>
+  <div class="card" onclick="mostrarMateria('edfisica')">Educación Física</div>
+  <div class="card" onclick="mostrarMateria('lenguaje')">Lenguaje y Comunicación</div>
+  <div class="card" onclick="mostrarMateria('sexualidad')">Educación en Integridad y Sexualidad</div>
+  <div class="card" onclick="mostrarMateria('listening')">Listening and Speaking</div>
+  <div class="card" onclick="mostrarMateria('biologia')">Biología</div>
+  <div class="card" onclick="mostrarMateria('reading')">Reading and Writting</div>
+  <div class="card" onclick="mostrarMateria('vocabulary')">Vocabulary and Grammar</div>
+  <div class="card" onclick="mostrarMateria('investigacion')">Investigacion</div>
+</div>
+
+<!-- Repetimos la estructura de cada materia -->
+<div id="fisica" class="subject-content">
+  <h2>Física</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('fisica','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('fisica','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('fisica','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('fisica','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('fisica','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="fisica-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="quimica" class="subject-content">
+  <h2>Química</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('quimica','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('quimica','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('quimica','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('quimica','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('quimica','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="quimica-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="edfisica" class="subject-content">
+  <h2>Educación Física</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('edfisica','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('edfisica','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('edfisica','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('edfisica','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('edfisica','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="edfisica-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="lenguaje" class="subject-content">
+  <h2>Lenguaje y Comunicación</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('lenguaje','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('lenguaje','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('lenguaje','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('lenguaje','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('lenguaje','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="lenguaje-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="sexualidad" class="subject-content">
+  <h2>Educación en Integridad y Sexualidad</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('sexualidad','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('sexualidad','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('sexualidad','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('sexualidad','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('sexualidad','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="sexualidad-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="listening" class="subject-content">
+  <h2>Listening and Speaking</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('listening','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('listening','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('listening','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('listening','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('listening','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="listening-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="biologia" class="subject-content">
+  <h2>Biología</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('biologia','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('biologia','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('biologia','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('biologia','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('biologia','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="biologia-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="reading" class="subject-content">
+  <h2>Reading and Writting</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('reading','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('reading','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('reading','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('reading','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('reading','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="reading-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="vocabulary" class="subject-content">
+  <h2>Vocabulary and Grammar</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('vocabulary','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('vocabulary','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('vocabulary','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('vocabulary','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('vocabulary','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="vocabulary-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+
+<div id="investigacion" class="subject-content">
+  <h2>Investigacion</h2>
+  <div class="subject-layout">
+    <div class="student-list">
+      <div onclick="mostrarTrabajo('investigacion','carlos')">Carlos Merino</div>
+      <div onclick="mostrarTrabajo('investigacion','santiago')">Santiago Bajaña</div>
+      <div onclick="mostrarTrabajo('investigacion','jhorel')">Jhorel Carvajal</div>
+      <div onclick="mostrarTrabajo('investigacion','angel')">Ángel Paguay</div>
+      <div onclick="mostrarTrabajo('investigacion','davide')">Davide Paredes</div>
+    </div>
+    <div class="student-work" id="investigacion-trabajo">
+      <p>Selecciona un estudiante para ver su trabajo.</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="volver()">⬅ Volver</button>
+</div>
+<script>
+function mostrarMateria(id) {
+  document.getElementById('main-menu').style.display = 'none';
+  const materias = ['fisica','quimica','edfisica','lenguaje','sexualidad','listening','biologia','reading','vocabulary','investigacion'];
+  materias.forEach(m => {
+    document.getElementById(m).style.display = (m === id) ? 'block' : 'none';
+  });
+}
+
+function volver() {
+  document.getElementById('main-menu').style.display = 'flex';
+  const materias = ['fisica','quimica','edfisica','lenguaje','sexualidad','listening','biologia','reading','vocabulary', 'investigacion'];
+  materias.forEach(m => document.getElementById(m).style.display = 'none');
+}
+
+function mostrarTrabajo(materia, estudiante) {
+  let contenido = '';
+  switch(materia) {
+    case 'fisica':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/1arxGaouYIuGnD5Hc5vovVqrit9Vi8TbS/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/1CqfkSc4xGIbScOQQoo6piDfljXf2mBrM/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><iframe src="https://drive.google.com/file/d/1J1N1gLq-56t5O3Y66MbjRch6y0oKmnEv/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><iframe src="https://drive.google.com/file/d/1aAFk6IJ09Js7fvBCDR_D516nnMdtW6fX/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><iframe src="https://drive.google.com/file/d/1PWriqx-AXvDRvZzeJAf8P4iK4__Lfdua/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      }
+      document.getElementById('fisica-trabajo').innerHTML = contenido;
+      break;
+    case 'quimica':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/1XkP5iGuS30db2L743Dpn_U4yZzkqrw0_/preview" width="640" height="480" allow="autoplay"></iframe>`;
+         break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/180C_1ZGXz67840OfHnN9rz4lb81alxph/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><iframe src="https://drive.google.com/file/d/1fAm-B3ucZNzrndg9Yfr6dbPimWu8-0hJ/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><iframe src="https://drive.google.com/file/d/1HbAN327rOu0JrWa61_5hW3m-mgxgivyh/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><iframe src="https://drive.google.com/file/d/1FOUrxP2bVJupUxELo-6HN-kdnQ4XudNA/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      }
+      document.getElementById('quimica-trabajo').innerHTML = contenido;
+      break;
+    case 'edfisica':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/1VvciM5UatzCT1-3YVtQ-ltXK_yodJzQ5/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/1IHxA8UyBLjt3odLg1nSCWM67B8Ee89on/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><p>Video de ejercicios de Jhorel.</p>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><iframe src="https://drive.google.com/file/d/1y1fRCsYE0bU1weecKX_Hc7lS1DnrfNyL/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><iframe src="https://drive.google.com/file/d/1s_DcoAGkwxC4g2GSKyHwTIPSG7hOXPRV/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      }
+      document.getElementById('edfisica-trabajo').innerHTML = contenido;
+      break;
+    case 'lenguaje':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/1r_A1XQY-sPGxJHk9H4o7zHrVJnklYvJH/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/1Xp3dLGRarAMcOlfN1BMBpojEc77_D2WP/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break; 
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><p>Análisis de texto de Jhorel.</p>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><iframe src="https://drive.google.com/file/d/18uFqCZWDfZ1QG1IgAIGh7xZsoTZik-KT/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break; 
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><iframe src="https://drive.google.com/file/d/1WALI7j3N-9n5q0rR_-2_emt5xxSX_X76/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      }
+      document.getElementById('lenguaje-trabajo').innerHTML = contenido;
+      break;
+    case 'sexualidad':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/1bp9hnJfaeqctCxM9hhb4wPnunN_01mEU/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/1Wsb-x7cwxgqqcvB_es8sYhxQap2470Ha/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><iframe src="https://drive.google.com/file/d/1bp9hnJfaeqctCxM9hhb4wPnunN_01mEU/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><<iframe src="https://drive.google.com/file/d/1PykxasqKWWeKo93yKnDaA6lPZIBhjX7u/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><iframe src="https://drive.google.com/file/d/1bx4ME75eBLV2xtQt8hCNkRg-MQAgArZS/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      }
+      document.getElementById('sexualidad-trabajo').innerHTML = contenido;
+      break;
+    case 'listening':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/1TZo0TjkFJdcrO5BoGUkB_isp6zs3WaO7/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/1FsTPZophkQ97-E0uWjAym_m81YXj4oB7/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><p>Trabajo de inglés de Jhorel.</p>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><iframe src="https://drive.google.com/file/d/15kjFLwBlMgD7nI9Qrx_L3C_AtK7uG_Cx/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><p>Trabajo de inglés de Davide.</p>`;
+        break;
+      }
+      document.getElementById('listening-trabajo').innerHTML = contenido;
+      break;
+    case 'biologia':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/10xOXNsTeHddseXkgJBV_L0RAKMN4s5Kt/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/10xOXNsTeHddseXkgJBV_L0RAKMN4s5Kt/preview" width="640" height="480" allow="autoplay"></iframe>`;;
+        break;
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><iframe src="https://drive.google.com/file/d/10xOXNsTeHddseXkgJBV_L0RAKMN4s5Kt/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><iframe src="https://drive.google.com/file/d/10xOXNsTeHddseXkgJBV_L0RAKMN4s5Kt/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><iframe src="https://drive.google.com/file/d/10xOXNsTeHddseXkgJBV_L0RAKMN4s5Kt/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      }
+      document.getElementById('biologia-trabajo').innerHTML = contenido;
+      break;
+    case 'reading':
+      switch(estudiante) {
+       case 'carlos':
+      contenido = `
+        <h3>Carlos Merino</h3>
+        <iframe src="https://drive.google.com/file/d/1OeuYLDjKMkMumXQ8MMfwNVvZjsNZu74g/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+             <iframe src="https://drive.google.com/file/d/1TlnzyOmQ7IXNtPVVdwECKrslM2IGnQKR/preview" width="640" height="480" allow="autoplay"></iframe>
+            En este video presento mi parte del tema <em>Healthy Lifestyle</em>.
+            <br><br>Edad: 16 años<br>Curso: 3° BGU<br>Institución: Centro Educativo Eduardo D. Kingman
+          </p>
+        </div>`;
+      break;
+
+    case 'santiago':
+      contenido = `
+        <h3>Santiago Bajaña</h3>
+        <iframe src="https://drive.google.com/file/d/1nKMxmTgpsrLqKdLr02xPYrZY-9dZFtOz/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;https://drive.google.com/file/d/1o94iS0eQ5ckbd74R3rmGBwm8bM7GaGgx/view?usp=sharing
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+           <iframe src="https://drive.google.com/file/d/1o94iS0eQ5ckbd74R3rmGBwm8bM7GaGgx/preview" width="640" height="480" allow="autoplay"></iframe>
+          </p>
+        </div>`;
+      break;
+
+    case 'jhorel':
+      contenido = `
+        <h3>Jhorel Carvajal</h3>
+        <iframe src="https://drive.google.com/file/d/1nKMxmTgpsrLqKdLr02xPYrZY-9dZFtOz/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+            <iframe src="https://drive.google.com/file/d/1TlnzyOmQ7IXNtPVVdwECKrslM2IGnQKR/preview" width="640" height="480" allow="autoplay"></iframe>
+            
+            <br><br>Edad: 16 años<br>Curso: 3° BGU<br>Institución: Centro Educativo Eduardo D. Kingman
+          </p>
+        </div>`;
+      break;
+
+    case 'angel':
+      contenido = `
+        <h3>Ángel Paguay</h3>
+        <iframe src="https://drive.google.com/file/d/1_2tmvkHlpw5Kq_QIgRrv26KRh1l4K_bT/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+ <iframe src="https://drive.google.com/file/d/13J7cUg1seqwNwYKZUKlt6SJqMfgPfTbO/preview" 
+width="590" height="400" allow="autoplay"></iframe>
+          </p>
+        </div>`;
+      break;
+
+    case 'davide':
+      contenido = `
+        <h3>Davide Paredes</h3>
+        <iframe src="https://drive.google.com/file/d/1v9OID9i-l3wwKq1kVvZaRhO46tYCthnE/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+            Hola, soy <strong>Davide Paredes</strong>. Me gusta comunicarme en inglés
+            y participar en proyectos sobre salud integral.
+            Este video muestra mi aporte al tema <em>Nutrition and Lifestyle</em>.
+            <br><br>Edad: 16 años<br>Curso: 2° BGU<br>Institución: Centro Educativo Eduardo D. Kingman
+          </p>
+        </div>`;
+      break;
+      }
+      document.getElementById('reading-trabajo').innerHTML = contenido;
+      break;
+    case 'vocabulary':
+      switch(estudiante) {
+        case 'carlos':
+      contenido = `
+        <h3>Carlos Merino</h3>
+        <iframe src="https://drive.google.com/file/d/1OeuYLDjKMkMumXQ8MMfwNVvZjsNZu74g/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+             <iframe src="https://drive.google.com/file/d/1TlnzyOmQ7IXNtPVVdwECKrslM2IGnQKR/preview" width="640" height="480" allow="autoplay"></iframe>
+            En este video presento mi parte del tema <em>Healthy Lifestyle</em>.
+            <br><br>Edad: 16 años<br>Curso: 3° BGU<br>Institución: Centro Educativo Eduardo D. Kingman
+          </p>
+        </div>`;
+      break;
+
+    case 'santiago':
+      contenido = `
+        <h3>Santiago Bajaña</h3>
+        <iframe src="https://drive.google.com/file/d/1nKMxmTgpsrLqKdLr02xPYrZY-9dZFtOz/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;https://drive.google.com/file/d/1o94iS0eQ5ckbd74R3rmGBwm8bM7GaGgx/view?usp=sharing
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+           <iframe src="https://drive.google.com/file/d/1o94iS0eQ5ckbd74R3rmGBwm8bM7GaGgx/preview" width="640" height="480" allow="autoplay"></iframe>
+          </p>
+        </div>`;
+      break;
+
+    case 'jhorel':
+      contenido = `
+        <h3>Jhorel Carvajal</h3>
+        <iframe src="https://drive.google.com/file/d/1nKMxmTgpsrLqKdLr02xPYrZY-9dZFtOz/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+            Soy <strong>Jhorel Carvajal</strong>, y en este proyecto hablo sobre la importancia
+            del ejercicio y la alimentación equilibrada en inglés.
+            <br><br>Edad: 16 años<br>Curso: 3° BGU<br>Institución: Centro Educativo Eduardo D. Kingman
+          </p>
+        </div>`;
+      break;
+
+    case 'angel':
+      contenido = `
+        <h3>Ángel Paguay</h3>
+        <iframe src="https://drive.google.com/file/d/1_2tmvkHlpw5Kq_QIgRrv26KRh1l4K_bT/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+ <iframe src="https://drive.google.com/file/d/13J7cUg1seqwNwYKZUKlt6SJqMfgPfTbO/preview" 
+width="590" height="400" allow="autoplay"></iframe>
+            
+        </div>`;
+      break;
+
+    case 'davide':
+      contenido = `
+        <h3>Davide Paredes</h3>
+        <iframe src="https://drive.google.com/file/d/1v9OID9i-l3wwKq1kVvZaRhO46tYCthnE/preview" width="640" height="480" allow="autoplay"></iframe>
+        <div style="
+          width: 640px;
+          height: 150px;
+          margin: 20px auto;
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          overflow-y: auto;
+          padding: 10px;
+          font-family: Arial, sans-serif;
+          text-align: justify;
+        ">
+          <p>
+            Hola, soy <strong>Davide Paredes</strong>. Me gusta comunicarme en inglés
+            y participar en proyectos sobre salud integral.
+            Este video muestra mi aporte al tema <em>Nutrition and Lifestyle</em>.
+            <br><br>Edad: 16 años<br>Curso: 2° BGU<br>Institución: Centro Educativo Eduardo D. Kingman
+          </p>
+        </div>`;
+      break;
+      }
+      document.getElementById('vocabulary-trabajo').innerHTML = contenido;
+      break;
+      case 'investigacion':
+      switch(estudiante) {
+      case 'carlos':
+        contenido = `<h3>Carlos Merino</h3><iframe src="https://drive.google.com/file/d/1PtIjuZDIPqvY37YAYny_Ue9hDWJZ9zLQ/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'santiago':
+        contenido = `<h3>Santiago Bajaña</h3><iframe src="https://drive.google.com/file/d/1PtIjuZDIPqvY37YAYny_Ue9hDWJZ9zLQ/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'jhorel':
+        contenido = `<h3>Jhorel Carvajal</h3><iframe src="https://drive.google.com/file/d/1PtIjuZDIPqvY37YAYny_Ue9hDWJZ9zLQ/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'angel':
+        contenido = `<h3>Ángel Paguay</h3><iframe src="https://drive.google.com/file/d/1PtIjuZDIPqvY37YAYny_Ue9hDWJZ9zLQ/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      case 'davide':
+        contenido = `<h3>Davide Paredes</h3><iframe src="https://drive.google.com/file/d/1PtIjuZDIPqvY37YAYny_Ue9hDWJZ9zLQ/preview" width="640" height="480" allow="autoplay"></iframe>`;
+        break;
+      }
+      document.getElementById('investigacion-trabajo').innerHTML = contenido;
+      break;
+  }
+}
+</script>
+
+</body>
+</html>
